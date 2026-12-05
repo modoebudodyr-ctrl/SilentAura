@@ -11,6 +11,7 @@ jobs:
           distribution: 'temurin'
       - name: Unzip and Build
         run: |
+          rm -rf project.zip
           unzip project.zip
           chmod +x gradlew
           ./gradlew build
