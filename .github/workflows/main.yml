@@ -12,7 +12,7 @@ jobs:
       - name: Unzip and Build
         run: |
           rm -rf src
-          unzip project.zip
+          unzip project2.zip
           ls -R src/main/java/com/silentaura
           chmod +x gradlew
           ./gradlew build
