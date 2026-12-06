@@ -9,9 +9,20 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
-      - run: chmod +x gradlew && ./gradlew build
+      - name: Find and Build
+        run: |
+          GRADLEW_PATH=$(find . -name "gradlew" | head -n 1)
+          if [ -z "$GRADLEW_PATH" ]; then
+            echo "ОШИБКА: Файл gradlew вообще не загружен в репозиторий!"
+            exit 1
+          fi
+          DIR=$(dirname "$GRADLEW_PATH")
+          echo "Нашел проект в папке: $DIR"
+          cd "$DIR"
+          chmod +x gradlew
+          ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
           name: mod-jar
-          path: build/libs/*.jar
+          path: "**/build/libs/*.jar"
           
