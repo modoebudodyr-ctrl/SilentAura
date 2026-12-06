@@ -9,15 +9,19 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
-      - name: Find and Build
+      - name: Unzip and Build
         run: |
+          ZIP_FILE=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
+          if [ -n "$ZIP_FILE" ]; then
+            echo "Распаковываю $ZIP_FILE..."
+            unzip -o "$ZIP_FILE" -d unpacked_mod
+          fi
           GRADLEW_PATH=$(find . -name "gradlew" | head -n 1)
           if [ -z "$GRADLEW_PATH" ]; then
-            echo "ОШИБКА: Файл gradlew вообще не загружен в репозиторий!"
+            echo "ОШИБКА: Загрузите project7.zip в репозиторий!"
             exit 1
           fi
           DIR=$(dirname "$GRADLEW_PATH")
-          echo "Нашел проект в папке: $DIR"
           cd "$DIR"
           chmod +x gradlew
           ./gradlew build
