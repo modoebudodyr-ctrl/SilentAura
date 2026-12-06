@@ -9,14 +9,9 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
-      - name: Unzip and Build
-        run: |
-          rm -rf src
-          unzip project3.zip
-          ls -R src/main/java/com/silentaura
-          chmod +x gradlew
-          ./gradlew build
+      - run: chmod +x gradlew && ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
-          name: my-mod-jar
+          name: mod-jar
           path: build/libs/*.jar
+          
